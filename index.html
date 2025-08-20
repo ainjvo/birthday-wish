@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffaf5;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: white;
+      padding: 0 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      font-family: 'Brush Script MT', cursive;
+    }
+
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    header button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ee6a7c;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    header button:hover {
+      background: #fce1e4;
+    }
+
+    .timeline {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .memory {
+      margin: 50px 0;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+      text-align: center;
+    }
+
+    .memory.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .memory img, 
+    .memory video {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .memory p {
+      margin-top: 12px;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.4em;
+      text-align: center;
+    }
+
+    footer {
+      height: 100vh;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer h2 {
+      font-size: 2.5em;
+      font-family: 'Brush Script MT', cursive;
+      color: white;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      animation: rise 8s linear infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    canvas#fireworks {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Confetti canvas (background layer) */
+    canvas#confetti {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.2em; }
+      header p { font-size: 1em; }
+      header button { font-size: 1em; padding: 10px 18px; }
+      .memory p { font-size: 1.2em; }
+      footer h2 { font-size: 2em; }
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.8em; }
+      header p { font-size: 0.95em; }
+      header button { font-size: 0.9em; padding: 8px 15px; }
+      .memory p { font-size: 1em; }
+      footer h2 { font-size: 1.6em; }
+    }
+
+    /* 🌟 Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .lightbox video {
+      max-width: 100%;
+      max-height: 90vh;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2em;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Confetti background -->
+  <canvas id="confetti"></canvas>
+
+  <header>
+    <h1>🎉 Happy Birthday, Suri! 🎂</h1>
+    <p>Click below to start your Memory Lane</p>
+    <button onclick="startCelebration()">Start the Memory Lane</button>
+    <audio id="music" src="happybday.mp3"></audio>
+  </header>
+
+  <section class="timeline">
+    <div class="memory"><img src="p3.jpg"><p>Pura pura gelak? 😆</p></div>
+    <div class="memory"><img src="p4.jpg"><p>Pura pura gelak lagi 😆</p></div>
+    <div class="memory"><video src="v1.MP4" autoplay muted playsinline loop></video><p>Mula mula relax lagi makan angin 😶‍🌫️</p></div>
+    <div class="memory"><video src="v3.MP4" autoplay muted playsinline loop></video><p>Habis basah lenjun 👻</p></div>
+    <div class="memory"><img src="p6.jpg"><p>When was this? Year 2 aku rasa...</p></div>
+    <div class="memory"><img src="p8.jpg"><p>Lepaking KTCC </p></div>
+    <div class="memory"><img src="p5.jpg"><p>Is this the last final exam picture we took? 🤧</p></div>
+    <div class="memory"><video src="v2.MP4" autoplay muted playsinline loop></video><p>Dah biasa dah tunggu orang terpaling busy dalam UMT ni 🫣</p></div>
+    <div class="memory"><img src="p9.jpg"><p>Banyak je gambar dengan video tapi itulah, aib je banyak 😇</p></div>
+  </section>
+
+  <footer>
+    <h2>Wishing you the happiest birthday ever! 💕
+        <br> Goodluck last year degree. Kalau datang KL roger la boleh lepak...
+        <br> Jangan rindu aku lak, aku dah tak ada dah kat UMT huhuhu...
+    </h2>
+    <canvas id="fireworks"></canvas>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="close-btn" onclick="closeLightbox()">&times;</span>
+    <div id="lightbox-content"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function startCelebration() {
+      const music = document.getElementById("music");
+      music.play();
+      launchBalloons();
+    }
+
+    // Scroll reveal
+    const memories = document.querySelectorAll(".memory");
+    window.addEventListener("scroll", () => {
+      memories.forEach(mem => {
+        const rect = mem.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          mem.classList.add("visible");
+        }
+      });
+    });
+
+    // Balloons
+    function launchBalloons() {
+      const footer = document.querySelector("footer");
+      for (let i = 0; i < 10; i++) {
+        const balloon = document.createElement("img");
+        balloon.src = "https://i.imgur.com/9QfL9tL.png";
+        balloon.classList.add("balloon");
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDuration = 6 + Math.random() * 5 + "s";
+        footer.appendChild(balloon);
+      }
+      launchFireworks();
+    }
+
+    // Fireworks
+    function launchFireworks() {
+      const canvas = document.getElementById("fireworks");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      function createFirework(x, y) {
+        for (let i = 0; i < 100; i++) {
+          particles.push({
+            x, y,
+            dx: (Math.random() - 0.5) * 6,
+            dy: (Math.random() - 0.5) * 6,
+            life: 100
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          ctx.fillStyle = "hsl(" + Math.random() * 360 + ",100%,60%)";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+          p.x += p.dx;
+          p.y += p.dy;
+          p.life--;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      createFirework(window.innerWidth/2, canvas.height/2);
+      animate();
+    }
+
+    // Confetti background (continuous)
+    const confettiCanvas = document.getElementById("confetti");
+    const confettiInstance = confetti.create(confettiCanvas, {
+      resize: true,
+      useWorker: true
+    });
+
+    function shootConfetti() {
+      confettiInstance({
+        particleCount: 5,
+        startVelocity: 20,
+        spread: 360,
+        origin: { x: Math.random(), y: 0 }
+      });
+    }
+    setInterval(shootConfetti, 250);
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxContent = document.getElementById("lightbox-content");
+
+    document.querySelectorAll(".memory img, .memory video").forEach(media => {
+      media.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        lightboxContent.innerHTML = "";
+        if (media.tagName === "IMG") {
+          const img = document.createElement("img");
+          img.src = media.src;
+          img.className = "lightbox-content";
+          lightboxContent.appendChild(img);
+        } else if (media.tagName === "VIDEO") {
+          const vid = document.createElement("video");
+          vid.src = media.src;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.className = "lightbox-content";
+          lightboxContent.appendChild(vid);
+        }
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = "none";
+      lightboxContent.innerHTML = "";
+    }
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Force autoplay muted videos
+    window.addEventListener("load", () => {
+      document.querySelectorAll(".memory video").forEach(v => {
+        v.play().catch(()=>{});
+      });
+    });
+  </script>
+</body>
+</html>
